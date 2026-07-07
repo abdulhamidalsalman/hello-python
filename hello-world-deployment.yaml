@@ -1,3 +1,26 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: hello-python
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: hello-python
+
+spec:
+  source:
+    git:
+      uri: https://github.com/abdulhamidalsalman/hello-python.git
+
+  strategy:
+    dockerStrategy: {}
+
+  output:
+    to:
+      kind: ImageStreamTag
+      name: hello-python:latest
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
